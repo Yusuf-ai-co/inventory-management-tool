@@ -1,3 +1,4 @@
+
 import csv
 from pathlib import Path
 
@@ -8,6 +9,7 @@ def main():
 
     print("Products Requiring Reordering")
     print("--------------------------------")
+    reorder_count = 0
 
     try:
         with csv_path.open("r", newline="", encoding="utf-8-sig") as file:
@@ -26,13 +28,14 @@ def main():
                 threshold_text = (row.get("reorder_threshold") or "").strip()
 
                 try:
-                    # Treat the text 'Out of Stock' as a stock level of zero.
+                    # Treat 'Out of Stock' as a stock level of zero.
                     if stock_text.lower() == "out of stock":
                         stock_level = 0.0
                     else:
                         stock_level = float(stock_text)
 
                     reorder_threshold = float(threshold_text)
+
                 except ValueError:
                     print(
                         f"Skipping {product_id or 'unknown product'}: "
@@ -42,6 +45,10 @@ def main():
 
                 if stock_level < reorder_threshold:
                     print(f"Product ID: {product_id} | Category: {category}")
+                    reorder_count += 1
+
+            print("--------------------------------")
+            print(f"Total products requiring reordering: {reorder_count}")
 
     except FileNotFoundError:
         print(f"Error: Could not find {csv_path.name}.")
