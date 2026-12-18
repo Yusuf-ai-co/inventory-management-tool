@@ -1,0 +1,10 @@
+Products Requiring Reordering
+--------------------------------
+Product ID: P1001 | Category: Electronics
+Product ID: P1002 | Category: Electronics
+Product ID: P1003 | Category: Home
+Product ID: P1005 | Category: Electronics
+Product ID: P1006 | Category: Home
+Product ID: P1007 | Category: Apparel
+Product ID: P1009 | Category: Home
+Product ID: P1010 | Category: Apparel
